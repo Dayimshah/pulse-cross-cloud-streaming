@@ -65,15 +65,15 @@ export default function Overview() {
     <div className="wrap">
       <div className="page-head" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 16 }}>
         <div>
-          <div className="eyebrow">live serving layer · azure cosmos db</div>
+          <div className="eyebrow">serving layer · aws s3</div>
           <h1>Stream Overview</h1>
           <div className="sub">
-            Analytics computed on Azure from a Kafka stream ingested on AWS — published only after cross-cloud reconciliation.
+            Analytics recomputed from the AWS data lake (S3 Bronze), published only after reconciliation against the DynamoDB ledger.
           </div>
         </div>
         <div className={`status-pill ${passed ? "" : "bad"}`}>
           <span className={`dot ${passed ? "" : "bad"}`} />
-          {passed ? "AWS ⇄ AZURE RECONCILED" : "RECONCILIATION FAILED"}
+          {passed ? "RECONCILED WITH AWS LEDGER" : "RECONCILIATION FAILED"}
         </div>
       </div>
 
@@ -82,12 +82,12 @@ export default function Overview() {
         <div className="panel stat">
           <div className="panel-title">total revenue</div>
           <div className="val accent">{fmtUSD(totals.revenue_total)}</div>
-          <div className="meta">reconciled to the cent across clouds</div>
+          <div className="meta">reconciled to the cent against the ledger</div>
         </div>
         <div className="panel stat">
           <div className="panel-title">events processed</div>
           <div className="val">{fmtNum(totals.event_count)}</div>
-          <div className="meta">exactly-once · {recon.aws_batches || 0} batches</div>
+          <div className="meta">{recon.batches?.ledger || 0} committed batches</div>
         </div>
         <div className="panel stat">
           <div className="panel-title">conversion</div>
@@ -192,13 +192,13 @@ export default function Overview() {
       <div className="recon">
         <div className="badge">✓</div>
         <div style={{ flex: 1 }}>
-          <div style={{ fontWeight: 600 }}>Cross-cloud reconciliation gate</div>
+          <div style={{ fontWeight: 600 }}>Reconciliation gate</div>
           <div className="cloud-eq">
-            AWS ledger <b>{fmtNum(recon.event_count?.aws_ledger)}</b> events ·{" "}
+            DynamoDB ledger <b>{fmtNum(recon.event_count?.aws_ledger)}</b> events ·{" "}
             <b>{fmtUSD(recon.revenue_total?.aws_ledger)}</b>
             {"   ≡   "}
-            Azure computed <b>{fmtNum(recon.event_count?.azure)}</b> events ·{" "}
-            <b>{fmtUSD(recon.revenue_total?.azure)}</b>
+            S3 Bronze <b>{fmtNum(recon.event_count?.bronze)}</b> events ·{" "}
+            <b>{fmtUSD(recon.revenue_total?.bronze)}</b>
           </div>
         </div>
         <div className={`status-pill ${passed ? "" : "bad"}`}>
@@ -207,7 +207,7 @@ export default function Overview() {
       </div>
 
       <div className="footer">
-        pulse · kafka → aws s3/dynamodb → azure adls/cosmos · last publish{" "}
+        pulse · s3 bronze → reconciled against dynamodb ledger → gold on s3 · last publish{" "}
         {m._published_at ? new Date(m._published_at).toUTCString() : "—"}
       </div>
     </div>
