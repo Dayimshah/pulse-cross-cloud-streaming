@@ -1,8 +1,9 @@
 import "./globals.css";
 import Nav from "./components/Nav";
+import Footer from "./components/Footer";
 
 export const metadata = {
-  title: "Pulse — Cross-Cloud Streaming Analytics",
+  title: "Pulse | Cross-cloud streaming analytics",
   description:
     "Real-time analytics over a Kafka stream, reconciled exactly-once across AWS and Azure.",
 };
@@ -11,14 +12,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
+        <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
       </head>
       <body>
         <Nav />
         {children}
+        <Footer />
       </body>
     </html>
   );

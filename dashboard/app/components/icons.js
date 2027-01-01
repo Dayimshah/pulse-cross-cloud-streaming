@@ -85,10 +85,10 @@ export function GearIcon({ size = 28 }) {
   // GitHub Actions — generic workflow tile (neutral)
   return (
     <svg width={size} height={size} viewBox="0 0 48 48">
-      <rect width="48" height="48" rx="7" fill="#1f2430" />
-      <circle cx="24" cy="24" r="8" fill="none" stroke="#8b93a7" strokeWidth="2" />
-      <circle cx="24" cy="24" r="2.6" fill="#8b93a7" />
-      <g stroke="#8b93a7" strokeWidth="2" strokeLinecap="round">
+      <rect width="48" height="48" rx="7" fill="#1a2b44" />
+      <circle cx="24" cy="24" r="8" fill="none" stroke="#a9b7cc" strokeWidth="2" />
+      <circle cx="24" cy="24" r="2.6" fill="#a9b7cc" />
+      <g stroke="#a9b7cc" strokeWidth="2" strokeLinecap="round">
         <path d="M24 12v3M24 33v3M12 24h3M33 24h3M15.5 15.5l2.1 2.1M30.4 30.4l2.1 2.1M32.5 15.5l-2.1 2.1M17.6 30.4l-2.1 2.1" />
       </g>
     </svg>
@@ -99,7 +99,7 @@ export function ScreenIcon({ size = 28 }) {
   // Dashboard / Vercel-style serving tile
   return (
     <svg width={size} height={size} viewBox="0 0 48 48">
-      <rect width="48" height="48" rx="7" fill="#0b0d12" stroke="#2a3344" strokeWidth="1" />
+      <rect width="48" height="48" rx="7" fill="#0a1424" stroke="#2b405e" strokeWidth="1" />
       <path d="M24 13l10 18H14z" fill="#fff" />
     </svg>
   );
